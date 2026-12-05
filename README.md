@@ -1,7 +1,5 @@
 # Cortex: a self-updating second brain for Claude
 
-Dec 5, 2026 ·  by David Osisek
-
 Cortex is a folder of Markdown at `~/cortex` that loads into every Claude Code session, files what each session learned when it ends, and tidies itself weekly. This guide builds it from scratch or imports an existing Obsidian or Notion brain.
 
 ## What's in this repo
