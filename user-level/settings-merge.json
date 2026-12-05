@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "additionalDirectories": ["/Users/YOU/cortex"],
+    "allow": [
+      "Read(~/cortex/**)",
+      "Edit(~/cortex/notes/**)",
+      "Edit(~/cortex/projects/**)",
+      "Edit(~/cortex/people/**)",
+      "Edit(~/cortex/decisions.md)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "$HOME/cortex/.claude/hooks/cortex-start.sh" } ] }
+    ],
+    "PreCompact": [
+      { "hooks": [ { "type": "command", "command": "$HOME/cortex/.claude/hooks/cortex-capture.sh" } ] }
+    ],
+    "SessionEnd": [
+      { "hooks": [ { "type": "command", "command": "$HOME/cortex/.claude/hooks/cortex-capture.sh", "timeout": 10 } ] }
+    ]
+  }
+}

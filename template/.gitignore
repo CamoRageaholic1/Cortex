@@ -1,0 +1,7 @@
+CLAUDE.local.md
+.DS_Store
+.claude/maintenance.log
+.claude/launchd.err
+.claude/capture.log
+.claude/capture-state/
+import/

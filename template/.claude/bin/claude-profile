@@ -1,0 +1,23 @@
+#!/bin/bash
+# Usage: claude-profile <profile> [claude args...]
+# Reads ~/cortex/.claude/accounts.json, sets that profile's account and identity, then starts claude.
+set -euo pipefail
+MAP="$HOME/cortex/.claude/accounts.json"
+P="${1:?profile name}"; shift
+get() { jq -er --arg p "$P" --arg k "$1" '.[$p][$k]' "$MAP" | sed "s|^~|$HOME|"; }
+CFG=$(get config_dir) || { echo "No profile '$P' in $MAP" >&2; exit 1; }
+
+# Personal stays on the default folder. Setting CLAUDE_CONFIG_DIR to ~/.claude by name
+# would point at a different Keychain entry and ask you to log in again.
+if [[ "$CFG" == "$HOME/.claude" ]]; then unset CLAUDE_CONFIG_DIR; else export CLAUDE_CONFIG_DIR="$CFG"; fi
+
+export CORTEX_PROFILE="$P"
+export CORTEX_DIR="$(get cortex)"
+export GIT_AUTHOR_NAME="$(get git_name)" GIT_COMMITTER_NAME="$(get git_name)"
+export GIT_AUTHOR_EMAIL="$(get git_email)" GIT_COMMITTER_EMAIL="$(get git_email)"
+export GH_CONFIG_DIR="$(get gh_config_dir)"
+export GIT_SSH_COMMAND="ssh -i $(get ssh_key) -o IdentitiesOnly=yes"
+
+# Any of these would override both logins, so clear them.
+unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN CLAUDE_CODE_OAUTH_TOKEN
+exec claude "$@"

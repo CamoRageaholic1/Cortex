@@ -1,0 +1,20 @@
+{
+  "claude": {
+    "config_dir": "~/.claude",
+    "cortex": "~/cortex",
+    "git_name": "Dave Osisek",
+    "git_email": "PERSONAL_GIT_EMAIL",
+    "github_user": "CamoRageaholic1",
+    "gh_config_dir": "~/.config/gh",
+    "ssh_key": "~/.ssh/id_ed25519_personal"
+  },
+  "claude-work": {
+    "config_dir": "~/.claude-work",
+    "cortex": "~/cortex-work",
+    "git_name": "Dave Osisek",
+    "git_email": "WORK_GIT_EMAIL",
+    "github_user": "WORK_GITHUB_USER",
+    "gh_config_dir": "~/.config/gh-work",
+    "ssh_key": "~/.ssh/id_ed25519_work"
+  }
+}
